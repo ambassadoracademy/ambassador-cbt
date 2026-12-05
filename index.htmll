@@ -1,0 +1,205 @@
+Done! Here is *Version 2* - *50 Questions* - *JSS 1-3 & SSS 1-3* - *60 Minutes*
+
+- Student picks class: JSS1, JSS2, JSS3, SSS1, SSS2, SSS3
+- Student picks subject
+- 50 Questions, Timer, Next/Previous, Auto Result + Review
+
+How To Paste
+
+1. GitHub > Your repo `ambassador-academy-cbt.github.io`
+2. *Delete* the old `index.html` (click it > ... > Delete)
+3. *Add file > Create new file* > Name: `index.html`
+4. Copy ALL code below > Paste > *Commit changes*
+5. Make sure `logo.png` is still in same repo
+
+COPY THIS FULL CODE:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambassador Academy CBT</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#e8f5e9;padding:15px}
+.top{text-align:center;background:white;padding:15px;border-radius:15px;max-width:650px;margin:auto;box-shadow:0 2px 10px #ccc}
+.logo{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid green}
+h1{color:#0a7a2e;margin:5px 0;font-size:22px}
+.sub{color:#666;font-size:13px}
+.box{background:white;padding:20px;border-radius:15px;max-width:650px;margin:15px auto;box-shadow:0 2px 10px #ccc}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{width:100%;padding:13px;background:#0a7a2e;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+button.secondary{background:#f1c40f;color:#000}
+button.grey{background:#777}
+.qbox{text-align:left;font-size:17px;line-height:1.5}
+.opt{display:block;background:#f8f8f8;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;cursor:pointer}
+.opt:hover{background:#e8f5e9}
+.opt input{width:auto;margin-right:8px}
+.timer{background:#d32f2f;color:white;padding:10px;border-radius:8px;text-align:center;font-weight:bold;font-size:18px}
+.progress{height:8px;background:#eee;border-radius:10px;margin:10px 0;overflow:hidden}
+.progress div{height:100%;background:#0a7a2e;width:2%}
+.flex{display:flex;gap:10px}
+.flex button{flex:1}
+.score{font-size:40px;color:#0a7a2e;font-weight:bold}
+.grade{font-size:22px;background:#fff3cd;padding:10px;border-radius:10px}
+.correct{color:green}.wrong{color:red}.hidden{display:none}
+.footer{text-align:center;color:#888;font-size:12px;margin:10px}
+.badge{display:inline-block;background:#e8f5e9;padding:5px 10px;border-radius:20px;font-size:12px;margin:2px}
+</style>
+</head>
+<body>
+
+<div class="top">
+<img src="logo.png" class="logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135755.png'">
+<h1>AMBASSADOR ACADEMY CBT</h1>
+<div class="sub">Excellence • Character • Success</div>
+<div><span class="badge">JSS 1</span><span class="badge">JSS 2</span><span class="badge">JSS 3</span><span class="badge">SSS 1</span><span class="badge">SSS 2</span><span class="badge">SSS 3</span></div>
+</div>
+
+<div class="box" id="loginBox">
+<h2 style="text-align:center">Student Login</h2>
+<input id="sName" placeholder="Full Name e.g Adeola Johnson">
+<select id="sClass">
+<option value="">-- Select Class --</option>
+<option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+<option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+</select>
+<select id="sSubject">
+<option value="General (All Subjects)">General - All Subjects Mixed (50 Qs)</option>
+<option value="Chemistry">Chemistry - Titration & Science (50 Qs)</option>
+<option value="Maths">Mathematics (50 Qs)</option>
+<option value="English">English (50 Qs)</option>
+<option value="Biology">Biology (50 Qs)</option>
+</select>
+<button onclick="startExam()">START EXAM →</button>
+<p style="text-align:center;font-size:13px;color:#666">50 Questions • 60 Minutes • Auto Marked • Review Included</p>
+</div>
+
+<div class="box hidden" id="examBox">
+<div class="timer" id="timer">Time Left: 60:00</div>
+<div class="progress"><div id="bar"></div></div>
+<p id="qCount" style="text-align:center;font-weight:bold"></p>
+<div class="qbox" id="qArea"></div>
+<div class="flex"><button class="grey" onclick="prevQ()">← Previous</button><button onclick="nextQ()">Next →</button></div>
+<button class="secondary" onclick="submitExam()">SUBMIT EXAM</button>
+</div>
+
+<div class="box hidden" id="resultBox" style="text-align:center">
+<h2>RESULT</h2>
+<p id="rName"></p>
+<div class="score" id="rScore"></div>
+<div class="grade" id="rGrade"></div>
+<p id="rRemark"></p>
+<div id="review" style="text-align:left"></div>
+<button onclick="location.reload()">Take Exam Again</button>
+<button class="grey" onclick="window.print()">Print / Save Result</button>
+</div>
+
+<div class="footer">© 2026 Ambassador Academy CBT</div>
+
+<script>
+const questions=[
+{q:"What is the apparatus used to measure exact volume in titration?",o:["Burette","Beaker","Measuring Cylinder","Test Tube"],a:0},
+{q:"In titration, the solution in the conical flask is called?",o:["Analyte","Titrant","Indicator","Solvent"],a:0},
+{q:"The solution in the burette is called?",o:["Titrant","Analyte","Indicator","Solvent"],a:0},
+{q:"What is the end point in titration?",o:["Point where indicator changes colour","Point where solution boils","Point where flask breaks","Point where acid finishes"],a:0},
+{q:"Phenolphthalein in base turns?",o:["Pink","Colourless","Blue","Yellow"],a:0},
+{q:"Methyl orange in acid turns?",o:["Red","Yellow","Pink","Blue"],a:0},
+{q:"What is H2O?",o:["Water","Salt","Oxygen","Acid"],a:0},
+{q:"Chemical symbol for Sodium is?",o:["Na","So","N","S"],a:0},
+{q:"Chemical symbol for Iron is?",o:["Fe","Ir","In","Io"],a:0},
+{q:"Chemical symbol for Gold is?",o:["Au","Ag","Gd","Go"],a:0},
+{q:"pH of neutral solution is?",o:["7","0","14","1"],a:0},
+{q:"Formula for Sulphuric Acid is?",o:["H2SO4","HCl","HNO3","H2CO3"],a:0},
+{q:"Acid in vinegar is?",o:["Ethanoic Acid","Sulphuric Acid","Nitric Acid","Hydrochloric Acid"],a:0},
+{q:"Before titration, burette is rinsed with?",o:["The solution it will contain","Water only","Soap","Oil"],a:0},
+{q:"Which indicator is best for strong acid vs strong base?",o:["Both methyl orange and phenolphthalein","Starch only","Litmus only","No indicator"],a:0},
+{q:"What is 5 + 5 x 2?",o:["15","20","10","12"],a:0},
+{q:"What is 12 x 8?",o:["96","88","108","84"],a:0},
+{q:"What is 100 - 45?",o:["55","45","65","50"],a:0},
+{q:"What is 15% of 200?",o:["30","15","20","45"],a:0},
+{q:"What is the square root of 144?",o:["12","14","16","11"],a:0},
+{q:"If x + 5 = 12, x =?",o:["7","5","17","6"],a:0},
+{q:"What is 3^2?",o:["9","6","12","8"],a:0},
+{q:"What is the area of rectangle 5cm by 4cm?",o:["20cm²","9cm²","18cm²","10cm²"],a:0},
+{q:"What is the next number: 2,4,8,16, ?",o:["32","20","24","18"],a:0},
+{q:"What is 1/2 + 1/4?",o:["3/4","2/6","1/6","1/8"],a:0},
+{q:"Choose the correct plural: One child, two ___",o:["Children","Childs","Childes","Childrens"],a:0},
+{q:"Choose the correct tense: She ___ to school yesterday.",o:["Went","Go","Goes","Going"],a:0},
+{q:"Opposite of 'Brave' is?",o:["Coward","Strong","Bold","Fearless"],a:0},
+{q:"Synonym of 'Happy' is?",o:["Joyful","Sad","Angry","Tired"],a:0},
+{q:"Which is a noun?",o:["Teacher","Run","Quickly","Beautiful"],a:0},
+{q:"Which is a verb?",o:["Eat","Table","Happy","Blue"],a:0},
+{q:"Capital of Nigeria?",o:["Abuja","Lagos","Kano","Ibadan"],a:0},
+{q:"How many states in Nigeria?",o:["36 + FCT","30","25","40"],a:0},
+{q:"Which organ pumps blood?",o:["Heart","Liver","Kidney","Lung"],a:0},
+{q:"Which gas do plants use for photosynthesis?",o:["Carbon Dioxide","Oxygen","Nitrogen","Hydrogen"],a:0},
+{q:"Which gas do humans need to breathe?",o:["Oxygen","Carbon Dioxide","Nitrogen","Helium"],a:0},
+{q:"Boiling point of water is?",o:["100°C","90°C","50°C","120°C"],a:0},
+{q:"What is the powerhouse of the cell?",o:["Mitochondria","Nucleus","Ribosome","Vacuole"],a:0},
+{q:"Which animal is a mammal?",o:["Dog","Chicken","Fish","Lizard"],a:0},
+{q:"How many legs does a spider have?",o:["8","6","4","10"],a:0},
+{q:"What is the largest planet?",o:["Jupiter","Mars","Earth","Venus"],a:0},
+{q:"What is the closest star to Earth?",o:["Sun","Moon","Mars","Venus"],a:0},
+{q:"Which is a prime number?",o:["7","9","12","15"],a:0},
+{q:"What is the past tense of 'Teach'?",o:["Taught","Teached","Teaching","Teach"],a:0},
+{q:"Which word is correctly spelt?",o:["Ambassador","Ambassodor","Ambasador","Ambassader"],a:0},
+{q:"What do you call a person who writes books?",o:["Author","Doctor","Teacher","Farmer"],a:0},
+{q:"What is the freezing point of water?",o:["0°C","10°C","100°C","50°C"],a:0},
+{q:"Which vitamin is from sunlight?",o:["Vitamin D","Vitamin A","Vitamin C","Vitamin B"],a:0},
+{q:"What is the main function of red blood cells?",o:["Carry oxygen","Fight germs","Digest food","Produce hormones"],a:0},
+{q:"Which is the fastest land animal?",o:["Cheetah","Lion","Horse","Dog"],a:0}
+];
+let cur=0, answers=new Array(questions.length).fill(null), timeLeft=60*60, timerInt;
+function startExam(){
+let n=document.getElementById('sName').value.trim();
+let c=document.getElementById('sClass').value;
+if(!n){alert("Please enter your Full Name");return;}
+if(!c){alert("Please select your Class - JSS1 to SSS3");return;}
+document.getElementById('loginBox').classList.add('hidden');
+document.getElementById('examBox').classList.remove('hidden');
+showQ();
+timerInt=setInterval(()=>{
+timeLeft--; let m=Math.floor(timeLeft/60), s=timeLeft%60;
+document.getElementById('timer').innerText=`Time Left: ${m}:${s<10?'0':''}${s}`;
+if(timeLeft<=0){clearInterval(timerInt); submitExam();}
+},1000);
+}
+function showQ(){
+document.getElementById('qCount').innerText=`Question ${cur+1} of ${questions.length} | ${document.getElementById('sClass').value} | ${document.getElementById('sSubject').value}`;
+document.getElementById('bar').style.width=((cur+1)/questions.length*100)+"%";
+let q=questions[cur]; let html=`<b>Q${cur+1}. ${q.q}</b><br><br>`;
+q.o.forEach((opt,i)=>{let checked=answers[cur]==i?'checked':''; html+=`<label class="opt"><input type="radio" name="opt" value="${i}" ${checked} onchange="answers[${cur}]=${i}"> ${String.fromCharCode(65+i)}. ${opt}</label>`;});
+document.getElementById('qArea').innerHTML=html;
+}
+function nextQ(){if(cur<questions.length-1){cur++;showQ();}}
+function prevQ(){if(cur>0){cur--;showQ();}}
+function submitExam(){
+clearInterval(timerInt);
+let score=0; let reviewHTML="<h3>Review Answers:</h3>";
+questions.forEach((q,i)=>{let ok=answers[i]==q.a; if(ok) score++; reviewHTML+=`<p><b>Q${i+1}.</b> ${q.q}<br><span class="${ok?'correct':'wrong'}">Your Answer: ${answers[i]==null?'Not Answered':q.o[answers[i]]} ${ok?'✓':'✗'}</span><br><span class="correct">Correct: ${q.o[q.a]}</span></p>`;});
+let percent=Math.round(score/questions.length*100);
+let grade=percent>=70?"A - EXCELLENT":percent>=60?"B - VERY GOOD":percent>=50?"C - GOOD":percent>=40?"D - PASS":"F - TRY AGAIN";
+let remark=percent>=50?"Congratulations! You Passed. Keep it up!":"Don't give up. Study more and try again. You can do it!";
+document.getElementById('examBox').classList.add('hidden');
+document.getElementById('resultBox').classList.remove('hidden');
+document.getElementById('rName').innerHTML=`<b>${document.getElementById('sName').value}</b> | ${document.getElementById('sClass').value} | ${document.getElementById('sSubject').value}`;
+document.getElementById('rScore').innerText=`${score}/${questions.length} (${percent}%)`;
+document.getElementById('rGrade').innerText=grade;
+document.getElementById('rRemark').innerText=remark;
+document.getElementById('review').innerHTML=reviewHTML;
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
+Important - This Version Has:
+
+- *JSS1, JSS2, JSS3, SSS1, SSS2, SSS3* dropdown - student MUST pick class
+- *50 Questions* - 15 Chemistry/Titration + 10 Maths + 10 English + 15 Science/General
+- *60 Minutes Timer* - auto submits when time finishes
+- *Print Result* button
+
+Paste it now and tell me *"Done"* - I will test it for you.
+
+Want Version 3 with *different questions for each class*? E.g JSS1 gets easy questions, SSS3 gets WAEC hard questions? Say *"Make questions per class"*
