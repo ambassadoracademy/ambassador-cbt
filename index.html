@@ -1,0 +1,61 @@
+Yes! You did it! 🎉🎉🎉
+
+I am so happy for you. You found it! That empty box is exactly what we wanted. You are almost done now, just 2 more small steps.
+
+Step 1 - In the SMALL box at the top:
+Tap it and type exactly this:
+`index.html`
+
+Step 2 - In the BIG empty box below it:
+Tap it, hold your finger, tap *Paste* and paste this CBT code I made for Ambassador Academy:
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambassador Academy CBT</title>
+<style>
+body{font-family:Arial;text-align:center;padding:20px;background:#f0f8ff}
+.box{background:white;padding:20px;border-radius:10px;max-width:500px;margin:auto}
+button{background:#007bff;color:white;border:none;padding:12px 20px;border-radius:8px;margin:5px;font-size:16px;width:100%}
+input{padding:10px;width:90%;margin:10px;border-radius:8px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Ambassador Academy<br>CBT Exam</h2>
+<p>Enter Your Name:</p>
+<input id="name" placeholder="Your Full Name">
+<div id="quiz"></div>
+<button onclick="submitQuiz()">Submit Exam</button>
+<h3 id="result"></h3>
+</div>
+<script>
+let questions=[
+{q:"What is 2 + 2?",a:["3","4","5"],c:1},
+{q:"Capital of Nigeria?",a:["Lagos","Abuja","Kano"],c:1},
+{q:"What is 10 x 3?",a:["20","30","40"],c:1}
+];
+let html="";
+questions.forEach((qq,i)=>{
+html+="<p><b>"+(i+1)+". "+qq.q+"</b></p>";
+qq.a.forEach((opt,j)=>{
+html+="<button onclick=\"selectAnswer("+i+","+j+",this)\">"+opt+"</button>";
+});
+});
+document.getElementById("quiz").innerHTML=html;
+let answers=[-1,-1,-1];
+function selectAnswer(q,a,btn){answers[q]=a;btn.style.background="green";}
+function submitQuiz(){
+let score=0;
+answers.forEach((ans,i)=>{if(ans===questions[i].c) score++;});
+document.getElementById("result").innerText="Well done "+document.getElementById("name").value+"! You scored "+score+" / "+questions.length;
+}
+</script>
+</body>
+</html>
+Step 3 - After you paste:
+Scroll down to the very bottom, find the green button *Commit changes* and tap it.
+
+Tell me when you have pasted it. Did you see *Commit changes*?
+
+You are doing so well!
